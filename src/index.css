@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 249 23% 97%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 221 78% 65%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220 9% 46%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    /* Educational theme colors */
+    --education-primary: 221 83% 53%;
+    --education-secondary: 202 100% 47%;
+    --education-success: 142 71% 45%;
+    --education-warning: 38 92% 50%;
+    --golden: 45 100% 60%;
+    --golden-dark: 42 100% 50%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(221 83% 53%), hsl(202 100% 47%));
+    --gradient-subtle: linear-gradient(135deg, hsl(221 83% 53% / 0.05), hsl(202 100% 47% / 0.05));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(221 83% 53% / 0.02));
+    
+    /* Shadows */
+    --shadow-elegant: 0 4px 12px hsl(221 83% 53% / 0.1);
+    --shadow-glow: 0 0 24px hsl(221 83% 53% / 0.15);
+    
+    /* Typography */
+    --font-heading: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 221 78% 65%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary-glow: 221 70% 75%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 221 78% 65%;
+
+    /* Educational theme colors for dark mode */
+    --education-primary: 221 78% 65%;
+    --education-secondary: 202 91% 56%;
+    --education-success: 142 69% 58%;
+    --education-warning: 38 90% 65%;
+    --golden: 48 100% 70%;
+    --golden-dark: 45 100% 60%;
+    
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(221 78% 65%), hsl(202 91% 56%));
+    --gradient-subtle: linear-gradient(135deg, hsl(221 78% 65% / 0.1), hsl(202 91% 56% / 0.1));
+    --gradient-card: linear-gradient(135deg, hsl(222.2 84% 4.9%), hsl(221 78% 65% / 0.05));
+    
+    /* Dark mode shadows */
+    --shadow-elegant: 0 4px 12px hsl(221 78% 65% / 0.2);
+    --shadow-glow: 0 0 24px hsl(221 78% 65% / 0.25);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-education-secondary text-primary-foreground shadow-md hover:shadow-lg transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-card text-card-foreground border border-border hover:bg-accent transition-all duration-200;
+  }
+  
+  .card-elevated {
+    @apply bg-gradient-to-br from-card to-card/95 shadow-elegant border border-border/50;
+  }
+  
+  .input-focus {
+    @apply focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-education-secondary bg-clip-text text-transparent;
+  }
+  
+  .markdown-content h1 {
+    @apply text-3xl font-bold text-foreground mt-8 mb-4 first:mt-0;
+  }
+  
+  .markdown-content h2 {
+    @apply text-2xl font-semibold text-foreground mt-6 mb-3;
+  }
+  
+  .markdown-content h3 {
+    @apply text-xl font-semibold text-foreground mt-5 mb-3;
+  }
+  
+  .markdown-content p {
+    @apply text-foreground/90 leading-7 mb-4;
+  }
+  
+  .markdown-content ul, .markdown-content ol {
+    @apply text-foreground/90 space-y-2 mb-4 ml-6;
+  }
+  
+  .markdown-content li {
+    @apply leading-6;
+  }
+  
+  .markdown-content code {
+    @apply bg-muted px-2 py-1 rounded text-sm font-mono;
+  }
+  
+  .markdown-content blockquote {
+    @apply border-l-4 border-primary pl-6 py-2 bg-muted/50 italic my-4;
+  }
+  
+  .markdown-content strong {
+    @apply font-semibold text-foreground;
+  }
+}
